@@ -1,0 +1,27 @@
+CREATE TABLE Departments (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Financing MONEY NOT NULL DEFAULT 0 CHECK (Financing >= 0),
+    Name NVARCHAR(100) NOT NULL UNIQUE CHECK (Name <> '')
+);
+CREATE TABLE Faculties (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Dean NVARCHAR(MAX) NOT NULL CHECK (Dean <> ''),
+    Name NVARCHAR(100) NOT NULL UNIQUE CHECK (Name <> '')
+);
+CREATE TABLE Groups (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Name NVARCHAR(10) NOT NULL UNIQUE CHECK (Name <> ''),
+    Rating INT NOT NULL CHECK (Rating BETWEEN 0 AND 5),
+    Year INT NOT NULL CHECK (Year BETWEEN 1 AND 5)
+);
+CREATE TABLE Teachers (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    EmploymentDate DATE NOT NULL CHECK (EmploymentDate >= '1990-01-01'),
+    IsAssistant BIT NOT NULL DEFAULT 0,
+    IsProfessor BIT NOT NULL DEFAULT 0,
+    Name NVARCHAR(MAX) NOT NULL CHECK (Name <> ''),
+    Position NVARCHAR(MAX) NOT NULL CHECK (Position <> ''),
+    Premium MONEY NOT NULL DEFAULT 0 CHECK (Premium >= 0),
+    Salary MONEY NOT NULL CHECK (Salary > 0),
+    Surname NVARCHAR(MAX) NOT NULL CHECK (Surname <> '')
+);
